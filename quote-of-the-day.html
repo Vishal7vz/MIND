@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Psychology Quote of the Day - MindfulMe</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="../icon.ico" type="image/x-icon">
+  <style>
+    .quote-container {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .quote-card {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      max-width: 800px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+    
+    .quote-text {
+      font-size: 1.5rem;
+      line-height: 1.6;
+      color: var(--text-color);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    
+    .quote-author {
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+    
+    .quote-icon {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+    
+    .refresh-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 2rem;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .refresh-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(124, 131, 253, 0.4);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">MindfulMe</div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="mood-tracker.html">Mood Tracker</a>
+      <a href="journal.html">Journal</a>
+      <a href="ai-therapist.html">AI Therapist</a>
+      <a href="resources.html">Resources</a>
+      <a href="../nearest-doctor.html">Find Doctors</a>
+      <a href="quote-of-the-day.html" class="active">Daily Quote</a>
+      <a href="crisis.html" class="emergency-btn">Crisis Help</a>
+    </div>
+  </nav>
+
+  <div class="quote-container">
+    <div class="quote-card fade-in">
+      <div class="quote-icon">💭</div>
+      <h1 style="color: var(--primary-color); margin-bottom: 2rem; font-size: 2rem;">Psychology Quote of the Day</h1>
+      
+      <div id="quote-content">
+        <p id="daily-quote" class="quote-text"></p>
+        <p id="quote-author" class="quote-author"></p>
+      </div>
+      
+      <button class="refresh-btn" onclick="getNewQuote()">Get New Quote</button>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      { quote: "The mind is everything. What you think you become.", author: "Buddha" },
+      { quote: "Psychology says that we are what we repeatedly do.", author: "Aristotle" },
+      { quote: "Your emotions are the slaves to your thoughts.", author: "Elizabeth Gilbert" },
+      { quote: "Knowing yourself is the beginning of all wisdom.", author: "Socrates" },
+      { quote: "The greatest discovery of my generation is that a human being can alter his life by altering his attitudes.", author: "William James" },
+      { quote: "You don't have to control your thoughts. You just have to stop letting them control you.", author: "Dan Millman" },
+      { quote: "The curious paradox is that when I accept myself just as I am, then I can change.", author: "Carl Rogers" },
+      { quote: "Happiness is not something ready made. It comes from your own actions.", author: "Dalai Lama" },
+      { quote: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { quote: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { quote: "Your limitation—it's only your imagination.", author: "Unknown" },
+      { quote: "Push yourself, because no one else is going to do it for you.", author: "Unknown" },
+      { quote: "Sometimes later becomes never. Do it now.", author: "Unknown" },
+      { quote: "Great things never come from comfort zones.", author: "Unknown" },
+      { quote: "Dream it. Wish it. Do it.", author: "Unknown" }
+    ];
+
+    let currentQuoteIndex = 0;
+
+    function getDailyQuote() {
+      const today = new Date();
+      const dayIndex = today.getDate() % quotes.length;
+      return quotes[dayIndex];
+    }
+
+    function displayQuote(quote) {
+      document.getElementById("daily-quote").textContent = `"${quote.quote}"`;
+      document.getElementById("quote-author").textContent = `- ${quote.author}`;
+    }
+
+    function getNewQuote() {
+      currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+      const quoteContent = document.getElementById("quote-content");
+      quoteContent.style.opacity = "0";
+      
+      setTimeout(() => {
+        displayQuote(quotes[currentQuoteIndex]);
+        quoteContent.style.opacity = "1";
+      }, 300);
+    }
+
+    // Initialize with daily quote
+    document.addEventListener('DOMContentLoaded', function() {
+      const dailyQuote = getDailyQuote();
+      displayQuote(dailyQuote);
+      currentQuoteIndex = quotes.indexOf(dailyQuote);
+    });
+  </script>
+</body>
+</html>
